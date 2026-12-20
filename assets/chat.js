@@ -1,0 +1,18 @@
+(function () {
+  'use strict';
+  function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  ready(function () {
+    document.querySelectorAll('.routchat-widget').forEach(function (widget) {
+      var messages=widget.querySelector('.routchat-messages'),form=widget.querySelector('.routchat-form'),input=form.querySelector('textarea'),button=form.querySelector('button'),productsBox=widget.querySelector('.routchat-products'),token='',conversationId=0,busy=true;
+      button.disabled=true;
+      function addMessage(role,text){var node=document.createElement('div');node.className='routchat-message '+role;node.textContent=text;messages.appendChild(node);messages.scrollTop=messages.scrollHeight;return node;}
+      function request(path,method,data){var headers={'Content-Type':'application/json'};if(token)headers['X-Routchat-Session']=token;return fetch(RoutchatConfig.api+path,{method:method||'GET',headers:headers,credentials:'same-origin',body:data?JSON.stringify(data):undefined}).then(function(r){return r.json().then(function(body){if(!r.ok)throw new Error(body.message||'خطا در ارتباط با سرور');return body;});});}
+      function getVisitorKey(){var key='routchat_visitor';try{var value=window.localStorage.getItem(key);if(!value){value='v-'+Math.random().toString(36).slice(2)+Date.now().toString(36);window.localStorage.setItem(key,value);}return value;}catch(e){return 'visitor-'+Date.now();}}
+      function start(){return request('/session','POST',{visitor_key:getVisitorKey()}).then(function(s){token=s.session_token;return request('/conversation','POST',{title:'گفتگوی جدید'});}).then(function(c){conversationId=c.conversation_id;});}
+      function renderProducts(products){productsBox.innerHTML='';if(!Array.isArray(products)||!products.length){productsBox.hidden=true;return;}productsBox.hidden=false;products.forEach(function(p){var card=document.createElement('a');card.className='routchat-product';var safeLink=/^https?:\/\//i.test(String(p.permalink||''))?p.permalink:'#';card.href=safeLink;card.target='_blank';card.rel='noopener';if(p.image&&/^https?:\/\//i.test(String(p.image))){var img=document.createElement('img');img.src=p.image;img.alt=p.name;img.loading='lazy';card.appendChild(img);}var info=document.createElement('span'),name=document.createElement('strong'),price=document.createElement('small');name.textContent=p.name;price.textContent=p.price+(p.in_stock?' · موجود':' · ناموجود');info.appendChild(name);info.appendChild(price);card.appendChild(info);productsBox.appendChild(card);});}
+      form.addEventListener('submit',function(e){e.preventDefault();var value=input.value.trim();if(!value||busy)return;busy=true;button.disabled=true;addMessage('user',value);input.value='';var pending=addMessage('assistant pending','در حال بررسی پیام شما…');request('/message','POST',{conversation_id:conversationId,message:value}).then(function(result){pending.textContent=result.reply||'پاسخی دریافت نشد.';pending.classList.remove('pending');renderProducts(result.products||[]);}).catch(function(err){pending.textContent=err.message||'ارتباط با سرور برقرار نشد.';pending.classList.remove('pending');}).finally(function(){busy=false;button.disabled=false;input.focus();});});
+      input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+      start().then(function(){busy=false;button.disabled=false;}).catch(function(err){addMessage('assistant','راه‌اندازی چت انجام نشد: '+err.message);});
+    });
+  });
+})();
