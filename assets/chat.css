@@ -1,0 +1,20 @@
+ .routchat-widget{--rc:#f36b21;max-width:440px;width:100%;border:1px solid #e6e6e6;border-radius:16px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.08);overflow:hidden;font-family:inherit;color:#222;display:flex;flex-direction:column;min-height:460px}
+.routchat-header{background:var(--rc);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.routchat-avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--rc);display:grid;place-items:center;font-weight:800;font-size:20px}
+.routchat-header strong,.routchat-header small{display:block}.routchat-header small{font-size:11px;opacity:.85;margin-top:3px}.routchat-online{margin-right:auto;width:9px;height:9px;border-radius:50%;background:#a6f2a6;border:2px solid rgba(255,255,255,.5)}
+.routchat-messages{padding:16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;min-height:300px;max-height:520px;background:#fafafa}
+.routchat-message{max-width:88%;padding:10px 13px;border-radius:13px;font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.routchat-message.assistant{align-self:flex-start;background:#fff;border:1px solid #eee;border-top-right-radius:4px}
+.routchat-message.user{align-self:flex-end;background:#fff0e8;border:1px solid #ffdfce;border-top-left-radius:4px}
+.routchat-message.pending{opacity:.65}
+.routchat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #eee;background:#fff}
+.routchat-form textarea{resize:none;flex:1;min-width:0;border:1px solid #ddd;border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;max-height:100px;outline:none}
+.routchat-form textarea:focus{border-color:var(--rc)}
+.routchat-form button{width:42px;border:0;border-radius:10px;background:var(--rc);color:#fff;font-size:20px;cursor:pointer}
+.routchat-form button:disabled{opacity:.5;cursor:wait}
+.routchat-footer{text-align:center;padding:5px;font-size:10px;color:#999;background:#fff}
+.routchat-products{padding:8px 12px;display:flex;gap:8px;overflow-x:auto;border-top:1px solid #eee}
+.routchat-products[hidden]{display:none}
+.routchat-product{display:flex;align-items:center;gap:8px;min-width:190px;padding:8px;border:1px solid #eee;border-radius:10px;text-decoration:none;color:inherit;background:#fff}
+.routchat-product img{width:48px;height:48px;object-fit:contain}
+.routchat-product strong,.routchat-product small{display:block;font-size:11px;line-height:1.6}.routchat-product small{color:#777}
